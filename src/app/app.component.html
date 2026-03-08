@@ -1,0 +1,26 @@
+
+<router-outlet></router-outlet>
+
+<!-- Modal Backdrop and Container (when modal is open) -->
+<ng-container *ngIf="currentModal$ | async as modal">
+  
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop" [class.active]="true" (click)="onBackdropClick()">
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-container" [class.active]="true">
+    
+    <!-- Login Modal -->
+    <div class="modal-dialog" *ngIf="modal === 'login'">
+      <app-login></app-login>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-dialog" *ngIf="modal === 'register'">
+      <app-register></app-register>
+    </div>
+
+  </div>
+
+</ng-container>

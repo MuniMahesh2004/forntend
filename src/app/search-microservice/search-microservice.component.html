@@ -1,0 +1,124 @@
+<div class="search-container">
+  <!-- Search Header -->
+  <div class="search-header">
+    <div class="search-box-wrapper">
+      <input 
+        type="text"
+        class="search-box"
+        placeholder="Search Twitter..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearchInput($event)"
+        (keyup.enter)="performSearch()"
+        autocomplete="off">
+      <button class="clear-btn" *ngIf="searchQuery" (click)="clearSearch()">✕</button>
+    </div>
+
+    <!-- Suggestions Dropdown -->
+    <div class="suggestions-dropdown" *ngIf="showSuggestions && suggestions.length > 0">
+      <div class="suggestion-item" *ngFor="let suggestion of suggestions" (click)="selectSuggestion(suggestion)">
+        {{ suggestion }}
+      </div>
+    </div>
+  </div>
+
+  <!-- No Search Yet - Show Trending -->
+  <div class="trending-section" *ngIf="!hasSearched">
+    <h2>What's trending</h2>
+    <div class="trending-list">
+      <div class="trending-item" *ngFor="let trend of trendingSearches" (click)="selectTrendingSearch(trend)">
+        <div class="trend-category">Trending Worldwide</div>
+        <div class="trend-name">{{ trend }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Results -->
+  <div class="search-results" *ngIf="hasSearched">
+    <!-- Search Type Tabs -->
+    <div class="search-tabs">
+      <button 
+        [class.active]="searchType === 'all'"
+        (click)="setSearchType('all')">
+        All
+      </button>
+      <button 
+        [class.active]="searchType === 'users'"
+        (click)="setSearchType('users')">
+        Users
+      </button>
+      <button 
+        [class.active]="searchType === 'tweets'"
+        (click)="setSearchType('tweets')">
+        Tweets
+      </button>
+    </div>
+
+    <!-- Sort/Filter Options -->
+    <div class="filter-bar">
+      <select [(ngModel)]="sortBy" (change)="setSortBy(sortBy)" class="sort-select">
+        <option value="relevance">Relevance</option>
+        <option value="date">Latest</option>
+        <option value="engagement">Most Liked</option>
+      </select>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading" *ngIf="isSearching">
+      <p>Searching...</p>
+    </div>
+
+    <!-- Results -->
+    <div class="results-container" *ngIf="!isSearching">
+      <!-- Users Results -->
+      <div class="users-results" *ngIf="(searchType === 'users' || searchType === 'all') && userResults.length > 0">
+        <div class="results-section-title">Users</div>
+        <div class="user-result" *ngFor="let user of userResults">
+          <img [src]="user.profilePicture" alt="Profile" class="user-avatar">
+          <div class="user-info">
+            <div class="user-header">
+              <h3 class="user-name">{{ user.displayName }}</h3>
+              <p class="user-username">@{{ user.username }}</p>
+            </div>
+            <p class="user-bio">{{ user.bio }}</p>
+            <p class="user-followers">{{ user.followerCount }} followers</p>
+          </div>
+          <button 
+            class="follow-btn"
+            [class.following]="user.isFollowing"
+            (click)="user.isFollowing ? unfollowUser(user.id) : followUser(user.id)">
+            {{ user.isFollowing ? 'Following' : 'Follow' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Tweets Results -->
+      <div class="tweets-results" *ngIf="(searchType === 'tweets' || searchType === 'all') && tweetResults.length > 0">
+        <div class="results-section-title" *ngIf="userResults.length > 0">Tweets</div>
+        <div class="tweet-result" *ngFor="let tweet of tweetResults" (click)="viewTweetDetails(tweet.id)">
+          <img [src]="tweet.profilePicture" alt="Profile" class="tweet-avatar">
+          <div class="tweet-info">
+            <div class="tweet-header">
+              <h4 class="tweet-author">{{ tweet.displayName }}</h4>
+              <p class="tweet-username">@{{ tweet.username }}</p>
+              <span class="tweet-time">{{ getTimeAgo(tweet.createdAt) }}</span>
+            </div>
+            <p class="tweet-content">{{ tweet.content }}</p>
+            <div class="tweet-stats">
+              <span>{{ tweet.replies }} replies</span>
+              <span>{{ tweet.retweets }} retweets</span>
+              <span>{{ tweet.likes }} likes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results" *ngIf="userResults.length === 0 && tweetResults.length === 0">
+        <div class="no-results-icon">🔍</div>
+        <p *ngIf="searchType === 'users'">No user found</p>
+        <p *ngIf="searchType === 'tweets'">No tweets found</p>
+        <p *ngIf="searchType === 'all'">No results found</p>
+      </div>
+    </div>
+  </div>
+</div>

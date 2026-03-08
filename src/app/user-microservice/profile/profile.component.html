@@ -1,0 +1,349 @@
+<div class="profile-container">
+  
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <p>Loading profile...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!isLoading && !currentUser && errorMessage" class="error-state">
+    <p class="error-message">{{ errorMessage }}</p>
+  </div>
+
+  <!-- Profile Content (Only show when data is loaded) -->
+  <ng-container *ngIf="currentUser && !isLoading">
+  
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="header-top">
+      <button class="back-btn" (click)="$event.preventDefault()">← Back</button>
+      <div class="header-info">
+        <h2>{{ currentUser.displayName }}</h2>
+        <span class="tweet-count">{{ currentUser.tweetCount }} Posts</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover Image -->
+  <div class="cover-image" 
+    [ngStyle]="getCoverImageStyle()">
+  </div>
+
+  <!-- Profile Header with Avatar and Edit Button -->
+  <div class="profile-header-section">
+    <!-- Avatar on Left - Clickable to Edit Profile -->
+    <div class="profile-avatar" (click)="isOwnProfile && openEditProfile()" [style.cursor]="isOwnProfile ? 'pointer' : 'default'">
+      <!-- Show first letter avatar if no image URL or image URL is invalid -->
+      <div 
+        *ngIf="!currentUser.avatar || (currentUser.avatar | slice:0:4) !== 'http'" 
+        class="avatar-placeholder"
+        [style.background-color]="'#1DA1F2'">
+        <span class="avatar-letter">{{ getFirstLetter() }}</span>
+      </div>
+      <!-- Show actual profile photo if valid image URL exists -->
+      <img 
+        *ngIf="currentUser.avatar && (currentUser.avatar | slice:0:4) === 'http'" 
+        [src]="currentUser.avatar" 
+        alt="Profile avatar"
+        class="avatar-image"
+        (error)="currentUser.avatar = null">
+    </div>
+
+    <!-- Edit Profile Button on Right -->
+    <button 
+      *ngIf="isOwnProfile" 
+      class="edit-profile-btn-header" 
+      (click)="openEditProfile()">
+      Edit Profile
+    </button>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="profile-content">
+
+      <!-- Action Buttons -->
+      <div class="profile-actions" *ngIf="!isOwnProfile">
+        <button *ngIf="!isFollowing" class="follow-btn" (click)="toggleFollow()">Follow</button>
+        <button *ngIf="isFollowing" class="following-btn" (click)="toggleFollow()">Following</button>
+      </div>
+
+      <!-- Profile Info -->
+      <div class="profile-info">
+        <h1>{{ currentUser.displayName }}</h1>
+        <p class="username">@{{ currentUser.username }}</p>
+        
+        <p class="bio">{{ currentUser.bio }}</p>
+
+        <!-- Profile Details -->
+        <div class="profile-details">
+          <span class="detail" *ngIf="currentUser.location">
+            📍 {{ currentUser.location }}
+          </span>
+          <span class="detail" *ngIf="currentUser.website">
+            🔗 {{ currentUser.website }}
+          </span>
+          <span class="detail">
+            📅 Joined {{ currentUser.joinDate }}
+          </span>
+        </div>
+
+        <!-- Followers Stats -->
+        <div class="profile-stats">
+          <div class="stat">
+            <span class="stat-number">{{ currentUser.followingCount }}</span>
+            <span class="stat-label">Following</span>
+          </div>
+          <div class="stat-separator">•</div>
+          <div class="stat">
+            <span class="stat-number">{{ currentUser.followerCount }}</span>
+            <span class="stat-label">Followers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs">
+      <button 
+        class="tab"
+        [class.active]="selectedTab === 'tweets'"
+        (click)="setTab('tweets')">
+        Tweets
+      </button>
+      <button 
+        class="tab"
+        [class.active]="selectedTab === 'media'"
+        (click)="setTab('media')">
+        Media
+      </button>
+      <button 
+        class="tab"
+        [class.active]="selectedTab === 'likes'"
+        (click)="setTab('likes')">
+        Likes
+      </button>
+    </div>
+
+    <!-- Tweets Feed -->
+    <div class="tweets-feed" *ngIf="selectedTab === 'tweets'">
+      <div class="tweet" *ngFor="let tweet of userTweets">
+        <div class="tweet-avatar">{{ tweet.avatar }}</div>
+        <div class="tweet-content">
+          <div class="tweet-header">
+            <span class="author-name">{{ tweet.author }}</span>
+            <span class="author-username">@{{ tweet.username }}</span>
+            <span class="tweet-time">{{ tweet.timestamp }}</span>
+          </div>
+          <p class="tweet-text">{{ tweet.content }}</p>
+          <div class="tweet-stats">
+            <span class="stat-item">
+              💬 {{ tweet.replies }}
+            </span>
+            <span class="stat-item">
+              🔄 {{ tweet.retweets }}
+            </span>
+            <span class="stat-item">
+              ❤️ {{ tweet.likes }}
+            </span>
+          </div>
+          <div class="tweet-actions">
+            <button (click)="replyTweet(tweet)" class="action-btn">💬</button>
+            <button (click)="retweetTweet(tweet)" class="action-btn">🔄</button>
+            <button 
+              (click)="likeTweet(tweet)" 
+              class="action-btn"
+              [class.liked]="tweet.isLiked">
+              ❤️
+            </button>
+            <button class="action-btn">📤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Media Tab -->
+    <div class="media-section" *ngIf="selectedTab === 'media'">
+      <p class="empty-state">No media yet</p>
+    </div>
+
+    <!-- Likes Tab -->
+    <div class="likes-section" *ngIf="selectedTab === 'likes'">
+      <p class="empty-state">No likes yet</p>
+    </div>
+  </div>
+
+  </ng-container>
+
+</div>
+
+<!-- Edit Profile Modal (Outside ng-container so it can show while loading) -->
+<div class="edit-profile-modal" *ngIf="showEditModal">
+  <div class="modal-overlay" (click)="closeEditModal()"></div>
+  
+  <div class="modal-content">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <button class="close-btn" (click)="closeEditModal()">✕</button>
+      <h2 class="modal-title">Edit Profile</h2>
+      <button type="button" class="save-btn" (click)="saveProfile()">Save</button>
+    </div>
+
+    <!-- Cover Photo Section -->
+    <div class="cover-photo-section" (click)="coverPhotoInput.click()">
+      <!-- Show user's existing cover photo if it exists -->
+      <img 
+        *ngIf="currentUser?.coverImage && (currentUser?.coverImage | slice:0:4) === 'http' && !editFormData.coverPhoto" 
+        [src]="currentUser?.coverImage" 
+        alt="Existing cover photo"
+        class="cover-photo-image">
+      
+      <!-- Show new cover photo preview if user selected one -->
+      <img 
+        *ngIf="editFormData.coverPhoto" 
+        [src]="editFormData.coverPhoto" 
+        alt="New cover photo"
+        class="cover-photo-image">
+      
+      <!-- Show gradient placeholder if no photo (existing or new) -->
+      <div 
+        *ngIf="!editFormData.coverPhoto && (!currentUser?.coverImage || (currentUser?.coverImage | slice:0:4) !== 'http')" 
+        class="cover-photo-placeholder"
+        [style.background-color]="'#667eea'">
+        <span class="cover-first-letter">{{ getFirstLetter() }}</span>
+      </div>
+      
+      <!-- Camera Icon for Cover Photo (Always present) -->
+      <button 
+        type="button" 
+        class="camera-icon-btn cover-camera"
+        (click)="$event.stopPropagation(); coverPhotoInput.click()"
+        title="Change cover photo">
+        📸
+      </button>
+      <input 
+        #coverPhotoInput 
+        type="file" 
+        accept="image/*" 
+        hidden
+        (change)="onCoverPhotoSelected($event)">
+    </div>
+
+    <!-- Profile Picture and Camera Icon -->
+    <div class="profile-pic-section">
+      <div class="profile-pic-container" (click)="profilePhotoInput.click()" [style.cursor]="'pointer'">
+        <!-- Show new profile photo preview if user selected one -->
+        <img 
+          *ngIf="editFormData.profilePhoto" 
+          [src]="editFormData.profilePhoto" 
+          alt="New profile photo"
+          class="profile-pic-image">
+        
+        <!-- Show user's existing profile photo if it exists and no new one selected -->
+        <img 
+          *ngIf="!editFormData.profilePhoto && currentUser?.avatar && (currentUser?.avatar | slice:0:4) === 'http'" 
+          [src]="currentUser?.avatar" 
+          alt="Existing profile photo"
+          class="profile-pic-image">
+        
+        <!-- Show first letter avatar if no photo (existing or new) -->
+        <div 
+          *ngIf="!editFormData.profilePhoto && (!currentUser?.avatar || (currentUser?.avatar | slice:0:4) !== 'http')" 
+          class="profile-pic-placeholder"
+          [style.background-color]="'#1DA1F2'">
+          <span class="profile-first-letter">{{ getFirstLetter() }}</span>
+        </div>
+        
+        <!-- Camera Icon for Profile Photo (Always present) -->
+        <button 
+          type="button" 
+          class="camera-icon-btn profile-camera"
+          (click)="$event.stopPropagation(); profilePhotoInput.click()"
+          title="Change profile photo">
+          📸
+        </button>
+      </div>
+      <input 
+        #profilePhotoInput 
+        type="file" 
+        accept="image/*" 
+        hidden
+        (change)="onProfilePhotoSelected($event)">
+    </div>
+
+    <!-- Form Fields -->
+    <form class="edit-profile-form">
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="firstName">Full Name</label>
+        <input 
+          type="text" 
+          id="firstName" 
+          [(ngModel)]="editFormData.firstName"
+          name="firstName"
+          placeholder="First name"
+          class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="lastName" class="hidden-label">Last Name</label>
+        <input 
+          type="text" 
+          id="lastName" 
+          [(ngModel)]="editFormData.lastName"
+          name="lastName"
+          placeholder="Last name"
+          class="form-input">
+      </div>
+
+      <!-- Bio -->
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea 
+          id="bio" 
+          [(ngModel)]="editFormData.bio"
+          name="bio"
+          placeholder="Tell us about yourself"
+          maxlength="160"
+          class="form-textarea">
+        </textarea>
+        <span class="char-count">{{ editFormData.bio.length }}/160</span>
+      </div>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input 
+          type="text" 
+          id="location" 
+          [(ngModel)]="editFormData.location"
+          name="location"
+          placeholder="Add your location"
+          class="form-input">
+      </div>
+
+      <!-- Website -->
+      <div class="form-group">
+        <label for="website">Website</label>
+        <input 
+          type="url" 
+          id="website" 
+          [(ngModel)]="editFormData.website"
+          name="website"
+          placeholder="Add your website"
+          class="form-input">
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="form-group">
+        <label for="dateOfBirth">Date of Birth</label>
+        <input 
+          type="date" 
+          id="dateOfBirth" 
+          [(ngModel)]="editFormData.dateOfBirth"
+          name="dateOfBirth"
+          class="form-input">
+      </div>
+    </form>
+  </div>
+</div>

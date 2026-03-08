@@ -1,0 +1,105 @@
+/* MAIN CONTAINER - Three-column layout */
+.twitter-container {
+  display: grid;
+  grid-template-columns: 250px 650px 400px;
+  gap: 0;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 100vh;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* LEFT SIDEBAR WRAPPER - Fixed position */
+.sidebar-wrapper {
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid #eff3f4;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+/* MAIN CONTENT AREA - Scrollable */
+.main-content {
+  grid-column: 2;
+  height: 100vh;
+  border-left: 1px solid #e1e8ed;
+  border-right: 1px solid #e1e8ed;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  max-width: 650px;
+  border-radius: 8px;
+}
+
+/* RIGHT TRENDS SIDEBAR - Fixed position */
+.trends-wrapper {
+  grid-column: 3;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  background: #ffffff;
+}
+
+/* Scrollbar styling - Hide all scrollbars */
+.sidebar-wrapper::-webkit-scrollbar,
+.main-content::-webkit-scrollbar,
+.trends-wrapper::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.sidebar-wrapper {
+  scrollbar-width: none;
+}
+
+.main-content {
+  scrollbar-width: none;
+}
+
+.trends-wrapper {
+  scrollbar-width: none;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1400px) {
+  .twitter-container {
+    grid-template-columns: 240px 650px 350px;
+    max-width: 1240px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .twitter-container {
+    grid-template-columns: 70px 1fr 280px;
+    max-width: 100%;
+  }
+  
+  .sidebar-wrapper {
+    width: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .twitter-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar-wrapper,
+  .trends-wrapper {
+    display: none;
+  }
+  
+  .main-content {
+    grid-column: 1;
+    border-right: none;
+    max-width: 100%;
+  }
+}

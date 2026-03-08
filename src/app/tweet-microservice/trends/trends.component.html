@@ -1,0 +1,48 @@
+<div class="trends">
+
+  <!-- Search Bar (Hidden on Search Page) -->
+  <input 
+    *ngIf="!isOnSearchPage"
+    class="search" 
+    placeholder="Search Twitter"
+    (click)="$event.preventDefault()">
+
+  <!-- What's Happening Section -->
+  <div class="trends-section">
+    <h3>What's happening</h3>
+    
+    <div class="trend-box" *ngFor="let trend of trends" (click)="onTrendClick(trend)">
+      <div class="trend-header">
+        <span class="trend-category">{{ trend.category }}</span>
+        <span class="trend-menu">⋯</span>
+      </div>
+      <div class="trend-hashtag">{{ trend.hashtag }}</div>
+      <div class="trend-count">{{ trend.postCount }}</div>
+    </div>
+  </div>
+
+  <!-- Who to Follow Section -->
+  <div class="users-section">
+    <h3>Who to follow</h3>
+    
+    <div class="user-box" *ngFor="let user of usersToFollow">
+      <div class="user-header">
+        <div class="user-info">
+          <div class="user-avatar">{{ user.avatar }}</div>
+          <div class="user-details">
+            <div class="user-name">{{ user.name }}</div>
+            <div class="user-username">{{ user.username }}</div>
+          </div>
+        </div>
+        <button 
+          class="follow-btn"
+          [ngClass]="{ following: user.isFollowing }"
+          (click)="followUser(user)">
+          {{ user.isFollowing ? 'Following' : 'Follow' }}
+        </button>
+      </div>
+      <div class="user-bio">{{ user.bio }}</div>
+    </div>
+  </div>
+
+</div>

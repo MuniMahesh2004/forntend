@@ -1,0 +1,67 @@
+{
+  "users": [
+    {
+      "firstName": "Jeswanth",
+      "email": "pampa@gmail.com",
+      "password": "123456",
+      "id": 1
+    },
+    {
+      "firstName": "Sai",
+      "email": "jeswanthrangerp@gmail.com",
+      "password": "9849414666",
+      "id": 2
+    },
+    {
+      "firstName": "Kohli",
+      "email": "adamj@gmail.com",
+      "password": "456239",
+      "id": 3,
+      "lastName": "Babu",
+      "username": "Mahesh@45",
+      "mobile": "9032408824"
+    },
+    {
+      "firstName": "Rohit",
+      "email": "adamj@gmail.com",
+      "password": "345238",
+      "id": 4
+    },
+    {
+      "firstName": "Mahesh",
+      "email": "M@gmail.com",
+      "password": "1234567",
+      "id": 5
+    },
+    {
+      "firstName": "Sai",
+      "email": "jeswanthrangerp@gmail.com",
+      "password": "7845611",
+      "id": 6,
+      "lastName": "pampana",
+      "username": "p@45",
+      "mobile": "9032408824",
+      "dob": "2026-03-26",
+      "location": "Vizag",
+      "website": "apple.com",
+      "bio": ""
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "json-server",
+      "author": "typicode"
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "body": "some comment",
+      "postId": 1
+    }
+  ],
+  "profile": {
+    "name": "typicode"
+  }
+}

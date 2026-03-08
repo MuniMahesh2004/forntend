@@ -1,0 +1,121 @@
+<div class="tweet-composer-container">
+  <div class="composer-header">
+    <h2>Compose Tweet</h2>
+  </div>
+
+  <form [formGroup]="composerForm" class="composer-form">
+    <!-- Profile Section -->
+    <div class="composer-profile">
+      <div class="profile-pic-wrapper">
+        <div 
+          *ngIf="!currentProfilePicture || currentProfilePicture.includes('default-profile')" 
+          class="profile-pic-placeholder"
+          [style.background-color]="randomBgColor">
+          <span class="profile-pic-letter">{{ getFirstLetter() }}</span>
+        </div>
+        <img 
+          *ngIf="currentProfilePicture && !currentProfilePicture.includes('default-profile')" 
+          [src]="currentProfilePicture" 
+          alt="Profile" 
+          class="profile-pic">
+      </div>
+      <div class="profile-info">
+        <p class="display-name">{{ getDisplayName() }}</p>
+        <p class="username">@{{ currentUsername }}</p>
+      </div>
+    </div>
+
+    <!-- Text Area -->
+    <div class="text-input-section">
+      <textarea
+        formControlName="content"
+        placeholder="What's happening?!"
+        class="tweet-textarea"
+        (input)="onContentChange($event)"
+        maxlength="200">
+      </textarea>
+
+      <!-- Character Counter (Countdown) -->
+      <div class="character-counter" [ngClass]="getCharacterCountColor()">
+        <span>{{ getRemainingCharacters() }}</span>
+      </div>
+    </div>
+
+    <!-- Media Preview -->
+    <div class="media-preview" *ngIf="media.length > 0">
+      <div class="media-grid">
+        <div class="media-item" *ngFor="let item of media; let i = index">
+          <img *ngIf="item.type === 'image'" [src]="item.url" alt="Preview">
+          <video *ngIf="item.type === 'video'" [src]="item.url" controls></video>
+          <img *ngIf="item.type === 'gif'" [src]="item.url" alt="GIF">
+          <button type="button" class="remove-media" (click)="removeMedia(i)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="composer-toolbar">
+      <!-- Schedule Date Picker (moved to top) -->
+      <div class="schedule-section" *ngIf="isScheduled">
+        <label>Schedule for:</label>
+        <input type="datetime-local" [(ngModel)]="scheduledDate" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <!-- Toolbar Line -->
+      <div class="toolbar-line">
+        <div class="toolbar-buttons">
+          <!-- Media Button -->
+          <div class="button-group">
+            <button type="button" class="toolbar-btn" title="Add Image" (click)="toggleMediaOptions()">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75-3.54c-.3-.38-.77-.59-1.25-.59-.7 0-1.33.37-1.67.97l-2.98 4.8c-.23.37-.04.85.42.85h12.79c.46 0 .65-.48.42-.85L13.96 9.29z"></path>
+              </svg>
+            </button>
+            <div class="media-options" *ngIf="showMediaOptions">
+              <input type="file" #imageInput accept="image/*" (change)="onImageUpload($event)" hidden>
+              <input type="file" #videoInput accept="video/*" (change)="onVideoUpload($event)" hidden>
+              <button type="button" (click)="imageInput.click()">Image</button>
+              <button type="button" (click)="videoInput.click()">Video</button>
+              <button type="button" (click)="onGifSelect()">GIF</button>
+            </div>
+          </div>
+
+          <!-- Emoji Button -->
+          <button type="button" class="toolbar-btn" title="Add Emoji" (click)="toggleEmojiPicker()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"></path>
+            </svg>
+          </button>
+
+          <!-- Emoji Picker -->
+          <div class="emoji-picker" *ngIf="showEmojiPicker">
+            <button type="button" *ngFor="let emoji of emojis" (click)="addEmoji(emoji)">
+              {{ emoji }}
+            </button>
+          </div>
+
+          <!-- Schedule Button -->
+          <button type="button" class="toolbar-btn" title="Schedule Tweet" (click)="toggleSchedule()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-7H7v5h7v-5z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button type="button" class="preview-btn" (click)="previewTweet()" [disabled]="!canSubmit()">
+            Preview
+          </button>
+          <button
+            type="submit"
+            class="post-btn"
+            [disabled]="!canSubmit()"
+            (click)="submitTweet()">
+            {{ isScheduled ? 'Schedule Tweet' : 'Post Tweet' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

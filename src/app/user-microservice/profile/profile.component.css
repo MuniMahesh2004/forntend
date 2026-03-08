@@ -1,0 +1,819 @@
+/* Loading and Error States */
+.loading-state,
+.error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 20px;
+  text-align: center;
+}
+
+.loading-state p,
+.error-state p {
+  font-size: 16px;
+  color: #657786;
+}
+
+.error-state {
+  background: #fff8f8;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-weight: 500;
+  margin: 0;
+}
+
+.profile-container {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-right: 1px solid #eff3f4;
+}
+
+.profile-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eff3f4;
+  padding: 12px 16px;
+  z-index: 100;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #1da1f2;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(29, 161, 242, 0.1);
+}
+
+.header-info h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+}
+
+.tweet-count {
+  font-size: 13px;
+  color: #657786;
+  display: block;
+  margin-top: 2px;
+}
+
+.cover-image {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: scroll;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  pointer-events: none;
+  margin-bottom: -60px;
+  z-index: 1;
+}
+
+/* Profile Header Section - Contains avatar and edit button */
+.profile-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 16px;
+  position: relative;
+  z-index: 5;
+  margin-bottom: 16px;
+  height: 80px;
+  background: #ffffff;
+}
+
+.profile-card {
+  padding: 0;
+  background: #ffffff;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-content {
+  padding: 4px 16px 0 16px;
+  position: relative;
+}
+
+.profile-avatar {
+  display: flex;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: -70px;
+  position: relative;
+  cursor: pointer;
+  width: 120px;
+  height: 120px;
+}
+
+.avatar-placeholder,
+.avatar-image {
+  width: 120px;
+  height: 120px;
+  background: #1DA1F2;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.avatar-image {
+  background: #ffffff;
+}
+
+.avatar-placeholder {
+  background-color: #1DA1F2 !important;
+}
+
+/* Camera icon overlay for main profile */
+.profile-avatar:hover .avatar-placeholder::after,
+.profile-avatar:hover .avatar-image::after {
+  content: '📷';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  opacity: 1;
+  transition: all 0.2s ease;
+}
+
+.avatar-letter {
+  font-size: 50px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.follow-btn {
+  padding: 8px 24px;
+  background: #ffffff;
+  border: 1px solid #1da1f2;
+  color: #1da1f2;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.follow-btn:hover {
+  background: rgba(29, 161, 242, 0.1);
+}
+
+.following-btn {
+  padding: 8px 24px;
+  background: #1da1f2;
+  border: 1px solid #1da1f2;
+  color: #ffffff;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.following-btn:hover {
+  background: rgba(29, 161, 242, 0.8);
+}
+
+.edit-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover {
+  background: #f7f9fa;
+}
+
+.profile-info h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0 0 2px 0;
+  text-align: left;
+}
+
+.username {
+  font-size: 15px;
+  color: #657786;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+.bio {
+  font-size: 15px;
+  color: #0f1419;
+  margin: 8px 0;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+  text-align: left;
+}
+
+.detail {
+  font-size: 14px;
+  color: #657786;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 32px;
+  margin: 12px 0;
+  padding: 12px 0;
+  border-top: 1px solid #eff3f4;
+  border-bottom: 1px solid #eff3f4;
+  text-align: left;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-number {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f1419;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #657786;
+}
+
+.stat-separator {
+  color: #657786;
+  font-size: 14px;
+  margin: 0 8px;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #eff3f4;
+  padding: 0;
+  margin: 0;
+  background: #ffffff;
+}
+
+.tab {
+  flex: 1;
+  padding: 16px;
+  background: none;
+  border: none;
+  color: #657786;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+  position: relative;
+  text-align: center;
+}
+
+.tab:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1da1f2;
+}
+
+.tab.active {
+  color: #1da1f2;
+  border-bottom-color: #1da1f2;
+  font-weight: 700;
+}
+
+.tweets-feed {
+  padding: 0;
+}
+
+.tweet {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eff3f4;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.tweet:hover {
+  background: #f7f9fa;
+}
+
+.tweet-avatar {
+  font-size: 40px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f4f8;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tweet-content {
+  flex: 1;
+}
+
+.tweet-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.author-name {
+  font-weight: 700;
+  color: #0f1419;
+  font-size: 15px;
+}
+
+.author-username {
+  color: #657786;
+  font-size: 15px;
+}
+
+.tweet-time {
+  color: #657786;
+  font-size: 15px;
+  margin-left: auto;
+}
+
+.tweet-text {
+  margin: 8px 0;
+  color: #0f1419;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tweet-stats {
+  display: flex;
+  gap: 16px;
+  margin: 8px 0;
+  color: #657786;
+  font-size: 13px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tweet-actions {
+  display: flex;
+  gap: 32px;
+  margin-top: 8px;
+  color: #657786;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  padding: 4px;
+}
+
+.action-btn:hover {
+  color: #1da1f2;
+}
+
+.action-btn.liked {
+  color: #e74c3c;
+}
+
+.media-section,
+.likes-section {
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.empty-state {
+  color: #657786;
+  font-size: 15px;
+}
+
+/* Edit Profile Button */
+.edit-profile-btn-container {
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.edit-profile-btn,
+.edit-profile-btn-header {
+  padding: 10px 24px;
+  background: #1da1f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  pointer-events: auto;
+}
+
+.edit-profile-btn-header {
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-bottom: 8px;
+  padding: 10px 24px;
+  background: #1da1f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  pointer-events: auto;
+}
+
+.edit-profile-btn:hover,
+.edit-profile-btn-header:hover {
+  background: #1a91da;
+  cursor: pointer;
+}
+
+/* Edit Profile Modal */
+.edit-profile-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.modal-content {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1001;
+  pointer-events: auto;
+  padding: 0;
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #eff3f4;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  z-index: 10;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #657786;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+  pointer-events: auto;
+  padding: 0;
+}
+
+.close-btn:hover {
+  background: #f7f9fa;
+  color: #0f1419;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.modal-header .save-btn {
+  padding: 8px 20px;
+  background: #1da1f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  pointer-events: auto;
+  height: 36px;
+}
+
+.modal-header .save-btn:hover {
+  background: #1a91da;
+}
+
+/* Cover Photo Section */
+.cover-photo-section {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cover-photo-section:hover {
+  filter: brightness(0.95);
+}
+
+.cover-photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-first-letter {
+  font-size: 80px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.camera-icon-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.cover-photo-section:hover .camera-icon-btn,
+.profile-pic-container:hover .camera-icon-btn.profile-camera {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.camera-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: scale(1.1);
+}
+
+.cover-camera {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);}
+
+.cover-photo-section:hover .cover-camera {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Profile Picture Section */
+.profile-pic-section {
+  position: relative;
+  padding: 0 24px 24px 24px;
+  margin-bottom: 20px;
+}
+
+.profile-pic-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-top: -70px;
+  margin-bottom: 0;
+}
+
+.profile-pic-image,
+.profile-pic-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  background-color: #1DA1F2;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.profile-pic-placeholder {
+  background-color: #1DA1F2 !important;
+}
+
+.profile-pic-image {
+  background: #ffffff;
+}
+
+/* Camera overlay on hover */
+.profile-pic-container:hover .profile-pic-placeholder::after,
+.profile-pic-container:hover .profile-pic-image::after {
+  content: '📷';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  z-index: 10;
+}
+
+.profile-first-letter {
+  font-size: 50px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-camera {
+  bottom: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.profile-pic-container:hover .profile-camera {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Edit Profile Form */
+.edit-profile-form {
+  padding: 0 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #657786;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.hidden-label {
+  display: none;
+}
+
+.form-input,
+.form-textarea {
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #0f1419;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #1da1f2;
+  box-shadow: 0 0 0 2px rgba(29, 161, 242, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.char-count {
+  font-size: 12px;
+  color: #657786;
+  text-align: right;
+}

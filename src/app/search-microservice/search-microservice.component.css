@@ -1,0 +1,408 @@
+.search-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-header {
+  position: relative;
+  padding: 12px 16px;
+  border: 1px solid #e1e8ed;
+  border-bottom: none;
+}
+
+.search-box-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e1e8ed;
+  border-radius: 20px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box:focus {
+  border-color: #1da1f2;
+  box-shadow: 0 0 0 1px #1da1f2;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #657786;
+}
+
+.clear-btn:hover {
+  color: #1da1f2;
+}
+
+.suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 16px;
+  right: 16px;
+  background: white;
+  border: 1px solid #e1e8ed;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e1e8ed;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 14px;
+  color: #000;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: rgba(29, 161, 242, 0.1);
+}
+
+.trending-section {
+  padding: 16px;
+  border: 1px solid #e1e8ed;
+  border-top: none;
+}
+
+.trending-section h2 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+}
+
+.trending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trending-item {
+  padding: 12px;
+  border: 1px solid #e1e8ed;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.trending-item:hover {
+  background: rgba(29, 161, 242, 0.05);
+}
+
+.trend-category {
+  font-size: 12px;
+  color: #657786;
+  margin-bottom: 4px;
+}
+
+.trend-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+.search-results {
+  border: 1px solid #e1e8ed;
+  border-top: none;
+}
+
+.search-tabs {
+  display: flex;
+  padding: 0 16px;
+  border-bottom: 1px solid #e1e8ed;
+  gap: 12px;
+}
+
+.search-tabs button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #657786;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.search-tabs button:hover {
+  color: #1da1f2;
+}
+
+.search-tabs button.active {
+  color: #1da1f2;
+  border-bottom-color: #1da1f2;
+}
+
+.filter-bar {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.sort-select {
+  padding: 8px 12px;
+  border: 1px solid #e1e8ed;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.sort-select:hover,
+.sort-select:focus {
+  border-color: #1da1f2;
+}
+
+.loading {
+  padding: 32px 16px;
+  text-align: center;
+  color: #657786;
+  font-size: 14px;
+}
+
+.results-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.results-section-title {
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #657786;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.users-results {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-result {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e1e8ed;
+  align-items: flex-start;
+  transition: background 0.2s;
+}
+
+.user-result:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-header {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.user-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: #000;
+}
+
+.user-username {
+  margin: 0;
+  font-size: 13px;
+  color: #657786;
+}
+
+.user-bio {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.user-followers {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #657786;
+}
+
+.follow-btn {
+  background: transparent;
+  border: 1px solid #1da1f2;
+  color: #1da1f2;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.follow-btn:hover {
+  background: rgba(29, 161, 242, 0.1);
+}
+
+.follow-btn.following {
+  background: #1da1f2;
+  color: white;
+}
+
+.follow-btn.following:hover {
+  background: #1a91da;
+}
+
+.tweets-results {
+  display: flex;
+  flex-direction: column;
+}
+
+.tweet-result {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e1e8ed;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tweet-result:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.tweet-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tweet-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tweet-header {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.tweet-author {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: #000;
+}
+
+.tweet-username {
+  margin: 0;
+  font-size: 13px;
+  color: #657786;
+}
+
+.tweet-time {
+  font-size: 13px;
+  color: #657786;
+}
+
+.tweet-content {
+  margin: 4px 0 8px 0;
+  font-size: 14px;
+  color: #000;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.tweet-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #657786;
+}
+
+.no-results {
+  padding: 48px 16px;
+  text-align: center;
+  color: #657786;
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.no-results p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .search-container {
+    max-width: 100%;
+  }
+
+  .user-result,
+  .tweet-result {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .user-avatar,
+  .tweet-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .follow-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

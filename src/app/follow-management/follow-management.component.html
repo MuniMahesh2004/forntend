@@ -1,0 +1,75 @@
+<div class="follow-management-container">
+  <div class="management-header">
+    <h2>Followers & Following</h2>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <button 
+      [class.active]="activeTab === 'followers'"
+      (click)="setActiveTab('followers')">
+      Followers <span class="count">{{ followers.length }}</span>
+    </button>
+    <button 
+      [class.active]="activeTab === 'following'"
+      (click)="setActiveTab('following')">
+      Following <span class="count">{{ following.length }}</span>
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section">
+    <input 
+      type="text" 
+      placeholder="Search users..."
+      [(ngModel)]="searchQuery"
+      (input)="onSearchChange()"
+      class="search-input">
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading" *ngIf="isLoading">
+    <p>Loading...</p>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-list" *ngIf="!isLoading">
+    <div *ngIf="getDisplayList().length === 0" class="empty-state">
+      <p>{{ getEmptyMessage() }}</p>
+    </div>
+
+    <!-- Followers List -->
+    <div class="user-item" *ngFor="let user of getDisplayList()">
+      <img [src]="user.profilePicture" alt="Profile" class="user-avatar">
+      
+      <div class="user-info">
+        <div class="user-header">
+          <h3 class="user-name">{{ user.displayName }}</h3>
+          <p class="user-username">@{{ user.username }}</p>
+        </div>
+        <p class="user-bio">{{ user.bio }}</p>
+        <p class="user-stats">
+          <span>{{ user.followerCount }} followers</span>
+          <span class="separator">·</span>
+          <span>{{ user.followingCount }} following</span>
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="user-actions">
+        <button class="action-btn view-btn" (click)="viewUserProfile(user.username)" title="View Profile">
+          👤
+        </button>
+        <button class="action-btn message-btn" (click)="sendMessage(user.id)" title="Send Message">
+          💬
+        </button>
+        <button 
+          class="action-btn remove-btn" 
+          [title]="activeTab === 'followers' ? 'Remove Follower' : 'Unfollow'"
+          (click)="activeTab === 'followers' ? removeFollower(user.id) : unfollowUser(user.id)">
+          {{ activeTab === 'followers' ? '❌' : '👋' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

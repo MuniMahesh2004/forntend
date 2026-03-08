@@ -1,0 +1,223 @@
+<div class="register-wrapper">
+
+<div class="register-container">
+
+<div class="card-header">
+<h2>Create your account</h2>
+<button class="close-btn" (click)="closeModal()" title="Close">✕</button>
+</div>
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+<label>First Name</label>
+
+<input
+
+type="text"
+
+formControlName="firstName"
+
+placeholder="Enter your first name"
+
+/>
+
+<div class="error"
+
+*ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid">
+
+<p *ngIf="registerForm.get('firstName')?.errors?.['required']">
+
+Enter First Name
+
+</p>
+
+<p *ngIf="registerForm.get('firstName')?.errors?.['pattern']">
+
+First name must start with capital letter
+
+</p>
+
+</div>
+
+<label>Username</label>
+
+<input
+
+type="text"
+
+formControlName="username"
+
+placeholder="Choose a username"
+
+/>
+
+<!-- Username validation indicator -->
+<div class="validation-status" *ngIf="registerForm.get('username')?.value">
+  <span *ngIf="registerForm.get('username')?.pending" class="checking">⏳ Checking availability...</span>
+  <span *ngIf="registerForm.get('username')?.valid && !registerForm.get('username')?.pending" class="valid-check">✓ Username available</span>
+</div>
+
+<div class="error"
+
+*ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+
+<p *ngIf="registerForm.get('username')?.errors?.['required']">
+
+Enter Username
+
+</p>
+
+<p *ngIf="registerForm.get('username')?.errors?.['minlength']">
+
+Username must be at least 3 characters
+
+</p>
+
+<p *ngIf="registerForm.get('username')?.errors?.['usernameTaken']">
+
+Username already exists
+
+</p>
+
+</div>
+
+<label>Email Address</label>
+
+<input
+
+type="email"
+
+formControlName="email"
+
+placeholder="you@example.com"
+
+/>
+
+<div class="error"
+
+*ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+
+<p *ngIf="registerForm.get('email')?.errors?.['required']">
+
+Enter Email Address
+
+</p>
+
+<p *ngIf="registerForm.get('email')?.errors?.['invalidEmail']">
+
+Enter a valid email address
+
+</p>
+
+</div>
+
+<label>Password</label>
+
+<input
+
+type="password"
+
+formControlName="password"
+
+placeholder="Enter password"
+
+(focus)="showPasswordRequirements = true"
+
+(blur)="showPasswordRequirements = false"
+
+/>
+
+<!-- Password Strength Indicator -->
+<div class="password-strength-container" *ngIf="registerForm.get('password')?.value">
+  <div class="password-strength-bar">
+    <div 
+      class="password-strength-fill" 
+      [style.width.%]="passwordStrength"
+      [style.background-color]="passwordStrengthColor">
+    </div>
+  </div>
+  <span class="password-strength-text" [style.color]="passwordStrengthColor">
+    {{ passwordStrengthText }}
+  </span>
+</div>
+
+<!-- Password Requirements -->
+<div class="password-requirements" *ngIf="registerForm.get('password')?.value">
+  <p class="requirement" [class.met]="passwordRequirements.length">
+    8-16 characters
+  </p>
+  <p class="requirement" [class.met]="passwordRequirements.uppercase">
+    Uppercase letter (A-Z)
+  </p>
+  <p class="requirement" [class.met]="passwordRequirements.lowercase">
+    Lowercase letter (a-z)
+  </p>
+  <p class="requirement" [class.met]="passwordRequirements.number">
+    Number (0-9)
+  </p>
+  <p class="requirement" [class.met]="passwordRequirements.special">
+    Special symbol (!@#$%^&* etc)
+  </p>
+</div>
+
+<div class="error"
+
+*ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+
+<p *ngIf="registerForm.get('password')?.errors?.['required']">
+
+Enter Password
+
+</p>
+
+<p *ngIf="registerForm.get('password')?.errors?.['passwordInvalid']">
+
+Password must meet all requirements
+
+</p>
+
+</div>
+
+<label>Confirm Password</label>
+
+<input
+
+type="password"
+
+formControlName="confirmPassword"
+
+placeholder="Re-enter password"
+
+/>
+
+<p class="error" *ngIf="passwordMismatch">
+
+Passwords do not match
+
+</p>
+
+<button type="submit" class="signup-btn" [disabled]="registerForm.invalid || registerForm.pending || passwordMismatch">
+
+Sign Up
+
+</button>
+
+</form>
+
+<p class="success" *ngIf="message">
+
+{{message}}
+
+</p>
+
+<p class="login-text">
+
+Already have an account?
+
+<a routerLink="/login">Log in</a>
+
+</p>
+
+</div>
+
+</div>

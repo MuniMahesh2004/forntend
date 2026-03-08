@@ -1,0 +1,240 @@
+.trends {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+.search {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: 1px solid #eff3f4;
+  background: #f7f9fa;
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: #0f1419;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  cursor: text;
+}
+
+.search:hover {
+  background: #f0f6fb;
+  border-color: #1da1f2;
+}
+
+.search:focus {
+  background: #ffffff;
+  border-color: #1da1f2;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(29, 161, 242, 0.1);
+}
+
+.search::placeholder {
+  color: #657786;
+}
+
+/* Trends Section */
+.trends-section {
+  margin-bottom: 24px;
+  background: #f7f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eff3f4;
+}
+
+.trends-section h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eff3f4;
+}
+
+.trend-box {
+  background: #ffffff;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eff3f4;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.trend-box:last-child {
+  border-bottom: none;
+}
+
+.trend-box:hover {
+  background: rgba(29, 161, 242, 0.05);
+  border-left-color: #1da1f2;
+}
+
+.trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.trend-category {
+  font-size: 13px;
+  color: #657786;
+  font-weight: 500;
+}
+
+.trend-menu {
+  color: #657786;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.trend-menu:hover {
+  background: rgba(29, 161, 242, 0.1);
+  color: #1da1f2;
+}
+
+.trend-hashtag {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f1419;
+  margin-bottom: 4px;
+}
+
+.trend-count {
+  font-size: 13px;
+  color: #657786;
+}
+
+/* Users Section */
+.users-section {
+  background: #f7f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eff3f4;
+}
+
+.users-section h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eff3f4;
+}
+
+.user-box {
+  background: #ffffff;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eff3f4;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.user-box:hover {
+  background: rgba(29, 161, 242, 0.05);
+  border-left-color: #1da1f2;
+}
+
+.user-box:last-child {
+  border-bottom: none;
+}
+
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.user-info {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+.user-avatar {
+  font-size: 32px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f4f8;
+  border-radius: 50%;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f1419;
+}
+
+.user-username {
+  font-size: 14px;
+  color: #657786;
+}
+
+.follow-btn {
+  padding: 6px 18px;
+  background: #ffffff;
+  border: 1px solid #1da1f2;
+  color: #1da1f2;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.follow-btn:hover {
+  background: rgba(29, 161, 242, 0.15);
+  border-color: #1da1f2;
+}
+
+.follow-btn.following {
+  background: #1da1f2;
+  color: #ffffff;
+  border-color: #1da1f2;
+}
+
+.follow-btn.following:hover {
+  background: rgba(29, 161, 242, 0.8);
+  border-color: rgba(29, 161, 242, 0.8);
+}
+
+.user-bio {
+  font-size: 13px;
+  color: #657786;
+  margin-top: 4px;
+}
+
+/* Scrollbar styling */
+.trends::-webkit-scrollbar {
+  width: 8px;
+}
+
+.trends::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.trends::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.trends::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}

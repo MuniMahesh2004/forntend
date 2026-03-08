@@ -1,0 +1,163 @@
+<div class="profile-setup-container">
+  <!-- Header -->
+  <div class="profile-setup-header">
+    <h2>Complete Your Profile</h2>
+    <p>Add optional profile information to personalize your account</p>
+  </div>
+
+  <!-- Success/Error Message -->
+  <div *ngIf="message" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'" class="message-alert">
+    {{ message }}
+  </div>
+
+  <!-- Profile Setup Form -->
+  <div class="profile-setup-form">
+    <!-- Profile Photo -->
+    <div class="form-section">
+      <label class="form-label">Profile Picture (Optional)</label>
+      <div class="photo-upload-area" (click)="selectProfilePhoto()">
+        <div class="photo-preview" *ngIf="profilePhotoPreview">
+          <img [src]="profilePhotoPreview" alt="Profile preview">
+          <div class="photo-overlay">Change photo</div>
+        </div>
+        <div class="photo-placeholder" *ngIf="!profilePhotoPreview">
+          <span class="placeholder-icon">📷</span>
+          <p>Add a profile picture</p>
+          <small>JPG, PNG or GIF</small>
+        </div>
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onProfilePhotoChange($event)"
+          class="file-input"
+          id="profilePhoto"
+        />
+      </div>
+    </div>
+
+    <!-- Cover Photo -->
+    <div class="form-section">
+      <label class="form-label">Cover Photo (Optional)</label>
+      <div class="photo-upload-area" (click)="selectCoverPhoto()">
+        <div class="photo-preview" *ngIf="coverPhotoPreview">
+          <img [src]="coverPhotoPreview" alt="Cover preview">
+          <div class="photo-overlay">Change cover</div>
+        </div>
+        <div class="photo-placeholder" *ngIf="!coverPhotoPreview">
+          <span class="placeholder-icon">🖼️</span>
+          <p>Add a cover photo</p>
+          <small>JPG, PNG or GIF (recommended 1200x400px)</small>
+        </div>
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onCoverPhotoChange($event)"
+          class="file-input"
+          id="coverPhoto"
+        />
+      </div>
+    </div>
+
+    <!-- First Name -->
+    <div class="form-section">
+      <label class="form-label" for="firstName">First Name</label>
+      <input
+        type="text"
+        id="firstName"
+        [(ngModel)]="formData.firstName"
+        placeholder="Enter your first name"
+        class="form-input"
+        maxlength="50"
+      />
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-section">
+      <label class="form-label" for="lastName">Last Name (Optional)</label>
+      <input
+        type="text"
+        id="lastName"
+        [(ngModel)]="formData.lastName"
+        placeholder="Enter your last name"
+        class="form-input"
+        maxlength="50"
+      />
+    </div>
+
+    <!-- Bio -->
+    <div class="form-section">
+      <label class="form-label" for="bio">Bio (Optional)</label>
+      <textarea
+        id="bio"
+        [(ngModel)]="formData.bio"
+        placeholder="Tell us about yourself"
+        class="form-textarea"
+        rows="4"
+        maxlength="160"
+      ></textarea>
+      <p class="char-count">{{ formData.bio.length || 0 }}/160</p>
+    </div>
+
+    <!-- Location -->
+    <div class="form-section">
+      <label class="form-label" for="location">Location (Optional)</label>
+      <input
+        type="text"
+        id="location"
+        [(ngModel)]="formData.location"
+        placeholder="Where are you from?"
+        class="form-input"
+        maxlength="50"
+      />
+    </div>
+
+    <!-- Website -->
+    <div class="form-section">
+      <label class="form-label" for="website">Website (Optional)</label>
+      <input
+        type="url"
+        id="website"
+        [(ngModel)]="formData.website"
+        placeholder="https://yourwebsite.com"
+        class="form-input"
+      />
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="form-section">
+      <label class="form-label" for="dateOfBirth">Date of Birth (Optional)</label>
+      <input
+        type="date"
+        id="dateOfBirth"
+        [(ngModel)]="formData.dateOfBirth"
+        class="form-input"
+      />
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button
+        type="button"
+        class="btn btn-skip"
+        (click)="skipProfileSetup()"
+        [disabled]="isSaving"
+      >
+        Skip for Now
+      </button>
+      <button
+        type="button"
+        class="btn btn-save"
+        (click)="saveProfile()"
+        [disabled]="isSaving"
+      >
+        <span *ngIf="!isSaving">Continue to Profile</span>
+        <span *ngIf="isSaving">Saving...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Additional Info Message -->
+  <div class="info-message">
+    <p>ℹ️ You can update any of these fields later from your profile settings.</p>
+  </div>
+</div>
